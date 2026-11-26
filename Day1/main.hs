@@ -46,18 +46,19 @@ parseInputs posInit inputs = scanl newPos posInit rots
 -- read in the file and then compute the answer
 main :: IO ()
 main = do
+
+  -- get the data from the input sequence in a file
   handle <- openFile "inputSequence.txt" ReadMode
   contents <- hGetContents handle
 
   -- takes this input sequence and returns the dial position after each accumulating input
-  let dialPositions = zeroCounter $ parseInputs 50 $ lines contents
+  let dialPositions = parseInputs startingPosition $ lines contents
 
   -- print the answer
-  putStrLn $ "\nAnswer: " ++ (show dialPositions)
-  putStrLn "\nDONE!\n"
+  putStrLn $ "\nAnswer: " ++ (show (countZeros dialPositions))
+  putStrLn   "\nDONE!\n"
 
   where
     -- make a counter that keeps track of how many times we were at 0
-    zeroCounter = length .filter (\x -> x == 0)
-  
-  
+    countZeros = length .filter (\x -> x == 0)
+    startingPosition = 50 -- as per the prompt 
